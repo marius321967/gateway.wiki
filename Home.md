@@ -12,13 +12,3 @@ There are currently two types of data:
 - Streams - continuous stream of data in a keep-alive connection.
 
 The rest of how your applications communicate is up to you. All data have a `type` property. This custom string separates communications so they are not mixed up. When a listener connects, they will declare which types of data they wish to listen for. Whether they are allowed to is another question (see [authorization](#)).
-
-## Development
-1. `npm install`
-1. Configure
-1. `npm start` (or `npm run docker` or `npm run dockerd` for background)
-
-To run unit tests: `npm test`. _Note: authentication services are currently not tested._
-
-## Possible expansions
-The project may benefit from additional authentication schemes (e.g. expirable Bearer tokens) and authorization via roles.
