@@ -1,4 +1,4 @@
-The project seeks to provide a central gateway for your IoT applications (microservices) to push and pull data. This helps when creating new applications that make use of your data - because you have solved how data is exchanged.
+The service provides a central gateway for your IoT applications (microservices) to push and pull data. Data producers and consumers are decoupled. Producers do not know whether a consumer is listening on the other end. Likewise, a consumer is not sure whether it will receive any data - it just listens. This helps when creating new applications that make use of data - because you have solved how data is exchanged.
 
 For example, you deploy an application to your RaspberryPI which measures temperature. The application then sends the data to the gateway. Another application - a cloud service - is listening for measurements to be uploaded and saves a record in the database. This data can then be used for analytics. There may be yet another desktop application which displays the current temperature on the screen - the number of listeners is not limited.
 
