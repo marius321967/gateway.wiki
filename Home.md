@@ -14,7 +14,7 @@ The service is split into two servers:
 
 There are currently two types of data:
 - Events - fired with a single message containing data,
-- Streams - continuous stream of data in a keep-alive connection.
+- Streams - continuous stream of data.
 
 The rest of how your applications communicate is up to you. All data have a `type` property. This custom string separates communications so they are not mixed up. When a listener connects, they will declare which types of data they wish to listen for. Whether they are allowed to is another question (see [authorization](#)).
 
