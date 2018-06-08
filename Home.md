@@ -2,6 +2,11 @@ The project seeks to provide a central gateway for your IoT applications (micros
 
 For example, you deploy an application to your RaspberryPI which measures temperature. The application then sends the data to the gateway. Another application - a cloud service - is listening for measurements to be uploaded and saves a record in the database. This data can then be used for analytics. There may be yet another desktop application which displays the current temperature on the screen - the number of listeners is not limited.
 
+## Technical
+The service is split into two servers:
+- An HTTP server listens for input (_listen_ server)
+- A WebSocket server keeps active connections with listeners and produces output when appropriate (_broadcast_ server)
+
 Simplistic nodejs service listens for incoming events and passes them further down to (multiple) WebSocket listeners.
 
 No restriction via roles, only authorization via tokens. This should be used only by your trusted back-end services, not client applications.
