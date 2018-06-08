@@ -1,3 +1,6 @@
+The project seeks to provide a central gateway for your IoT applications to push and pull data. This helps when creating new applications that make use of your data - because you have solved how data is exchanged.
+
+For example, you deploy an application to your RaspberryPI which takes 
 
 Simplistic nodejs service listens for incoming events and passes them further down to (multiple) WebSocket listeners.
 
