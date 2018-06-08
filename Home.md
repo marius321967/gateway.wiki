@@ -11,24 +11,7 @@ There are currently two types of data:
 - Events - fired with a single message containing data,
 - Streams - continuous stream of data in a keep-alive connection.
 
-The rest of how your applications communicate is up to you. All types of data have a `type` property. This custom string separates communications so they are not mixed up. When a listener connects, they will declare which types of data they wish to listen for. Whether they are allowed to is another question (see [authorization](#)).
-
-## Configuration
-### Auth tokens
-Write tokens you want to accept in `/tokens/tokens` file. Make sure the file has only necessary permissions.
-
-Tokens must be no less than 16 characters long, otherwise they will be ignored. 
-
-### HTTPS
-To enable, provide HTTPS_ENABLE=true environment variable to the service. Create `/certs/cert.key` and `/certs/cert.crt` files.
-
-## Ports
-- listen - 8080,
-- broadcast - 8081.
-
-### Docker
-- production - 11000 and 11001,
-- development - 12000 and 12001.
+The rest of how your applications communicate is up to you. All data have a `type` property. This custom string separates communications so they are not mixed up. When a listener connects, they will declare which types of data they wish to listen for. Whether they are allowed to is another question (see [authorization](#)).
 
 ## Development
 1. `npm install`
