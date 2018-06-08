@@ -14,3 +14,10 @@ To enable, provide HTTPS_ENABLE=true environment variable to the service. Create
 ### Docker
 - production - 11000 and 11001,
 - development - 12000 and 12001.
+
+## Development
+1. `npm install`
+1. Configure
+1. `npm start` (or `npm run docker` or `npm run dockerd` for background)
+
+To run unit tests: `npm test`. _Note: authentication services are currently not tested._
