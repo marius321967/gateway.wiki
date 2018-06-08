@@ -14,4 +14,7 @@ There are currently two types of data:
 The rest of how your applications communicate is up to you. All data have a `type` property. This custom string separates communications so they are not mixed up. When a listener connects, they will declare which types of data they wish to listen for. Whether they are allowed to is another question (see [authorization](#)).
 
 ## Further reading
-- Learn to [deploy and configure](https://github.com/marius321967/gateway/wiki/Deployment-&-Configuration)
+- Learn to [deploy and configure](https://github.com/marius321967/gateway/wiki/Deployment-&-Configuration),
+- How [authentication](https://github.com/marius321967/gateway/wiki/Authentication) works,
+- How [authorization](https://github.com/marius321967/gateway/wiki/Authorization) works,
+- [How to use](https://github.com/marius321967/gateway/wiki/Usage).
