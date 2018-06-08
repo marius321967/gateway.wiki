@@ -4,8 +4,13 @@ For example, you deploy an application to your RaspberryPI which measures temper
 
 ## Technical
 The service is split into two servers:
-- An HTTP server listens for input (_listen_ server),
-- A WebSocket server keeps active connections with listeners and forwards data to them (_broadcast_ server).
+- An HTTP server
+  - listens for event input
+  - listens for stream input
+  - broadcasts stream output
+- A WebSocket server
+  - keeps active connections with listeners
+  - broadcasts event output
 
 There are currently two types of data:
 - Events - fired with a single message containing data,
