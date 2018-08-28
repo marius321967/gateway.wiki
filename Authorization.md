@@ -1,4 +1,15 @@
-Each authentication token is associated with a user. A user has the following properties:
-- id - custom string, defined when adding user to system, so you can follow your own naming conventions,
-- allowed events
-- allowed streams
+You can specify what types of data each client can access. There are separate _read_ and _write_ permissions.
+
+## Basic schema tokens
+These tokens are defined in `/tokens/tokens.json`. Client's permissions are specified in `types` property. Example:
+```json
+{
+	"events": {
+		"temperature": { "read": true, "write": true },
+		"humidity": { "read": true }
+	},
+	"streams": {  
+		"tempo": {"read": true, "write": true}
+	}
+}
+```
