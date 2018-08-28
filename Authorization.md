@@ -9,7 +9,7 @@ These tokens are defined in `/tokens/tokens.json`. Client's permissions are spec
     "humidity": { "read": true }
   },
   "streams": {  
-    "tempo": { "read": true, "write": true }
+    "security_feed": { "read": true, "write": true }
   }
 }
 ```
