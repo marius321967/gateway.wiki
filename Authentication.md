@@ -21,4 +21,4 @@ Client uses static tokens that don't change. Tokens are stored with the Gateway 
 }
 ```
 
-Each client has their specific permissions. They are documented in [Authorization](../Authorization).
+Each client has their specific permissions. They are documented in [Authorization](./Authorization).
