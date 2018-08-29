@@ -1,8 +1,8 @@
-The service provides a central gateway for your IoT applications (microservices) to push and pull data. Data producers and consumers are decoupled. This helps when creating new applications that make use of data - because you have solved how data is exchanged.
+The service is a central gateway for applications (microservices) to push and pull data via async _events_ or continuous _streams_. It solves the issues of connection and authentication using credentials. Data producers and consumers are decoupled - this helps to develop applications asychronously.
 
-For example, you deploy an application to your RaspberryPI which measures temperature. The application then sends the data to the gateway. Another application - a cloud service - listens for new measurements and processes them. 
+For example, you deploy an application to your RaspberryPI which measures temperature. The application then sends the data to Gateway via an _event_ of type `measurement:weather`. Another application - a cloud service - listens for new events of this specific type and processes them once they are received. 
 
-## Technical
+## Technical description
 The service is split into two servers:
 - An HTTP server
   - listens for event input
