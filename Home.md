@@ -16,7 +16,7 @@ There are currently two types of data:
 - Events - fired with a single message containing data (eg. temperature measurements),
 - Streams - continuous stream of data (eg. video feed).
 
-All data have a `type` property (eg. `weather:temperature`). This custom string separates communications so they are not mixed up. When a listener connects, they will declare which types of data they wish to listen for. Whether they are allowed to is another question (see [authorization](#)).
+All data have a `type` property (eg. `measurement:temperature`). This custom string separates communications so they are not mixed up. When a listener connects, they will declare which types of data they wish to listen for. Whether they are allowed to is another question (see [authorization](#)).
 
 ## Further reading
 - Learn to [deploy and configure](https://github.com/marius321967/gateway/wiki/Deployment-&-Configuration),
