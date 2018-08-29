@@ -3,12 +3,12 @@ The service is a central gateway for applications (microservices) to push and pu
 For example, you deploy an application to your RaspberryPI which measures temperature. The application then sends the data to Gateway via an _event_ of type `measurement:weather`. Another application - a cloud service - listens for new events of this specific type and processes them once they are received. 
 
 ## Technical description
-The service is split into two servers:
-- An HTTP server
+The service makes use of both HTTP and WebSocket:
+- HTTP server
   - listens for event input
   - listens for stream input
   - broadcasts stream output
-- A WebSocket server
+- WebSocket server
   - keeps active connections with listeners
   - broadcasts event output
 
