@@ -1,7 +1,7 @@
 Your project should document the types of events that are passed through this service and what format of data they contain.
 
 ### How to fire events?
-Send HTTP POST /event to the listen server with body:
+Send HTTP `POST /event` to the listen server with body:
 ```
 {
     "event": "<type of event>",
