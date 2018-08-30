@@ -21,7 +21,7 @@ Possible error codes:
 - `UNAUTHENTICATED` (403)
 - `AUTH_UNRECOGNIZED_SCHEME` (403)
 
-### How to listen to events?
+### How to listen for events?
 Connect via WebSocket to the broadcast server. Then send initialization message:
 ```json
 {
