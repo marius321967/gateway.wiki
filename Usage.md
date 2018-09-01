@@ -1,4 +1,4 @@
-Your project should document the types of events that are passed through this service and what format of data they contain.
+First, [deploy and configure](https://github.com/marius321967/gateway/wiki/Deployment-&-Configuration) the service.
 
 ### How to fire events?
 Send HTTP `POST /event` to the listen server with body:
@@ -55,3 +55,6 @@ Now when an event is fired, you will receive a message:
   "data": ...
 }
 ```
+
+### Notes
+_Do not forget to document what types of data your projects produce and consume and how each type of data is structured, as Gateway does not provide a way to formally describe this._
