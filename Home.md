@@ -3,21 +3,22 @@ Service which provides a central gateway for applications (microservices) to pus
 For example, you deploy an application to your RaspberryPI which measures temperature. The application then sends the data to Gateway via an _event_ of type `measurement:weather`. Another application - a cloud service - listens for new events of this specific type and processes them once they are received. 
 
 ## Technical description
-The service makes use of both HTTP and WebSocket. Both protocols are supported on a single Express instance.
+The service makes use of both HTTP and WebSocket. 
 
 - HTTP server
-  - listens for event input
-  - listens for stream input
-  - broadcasts stream output
+  - accepts incoming events
+  - accepts incoming streams
+  - broadcasts streams
 - WebSocket server
   - keeps active connections with listeners
-  - broadcasts event output
+  - broadcasts events
+  - notifies listeners about new streams
 
-There are currently two types of data:
-- Events - fired with a single message containing data (eg. temperature measurements),
+There are two data categories:
+- Events - fired with a single message which contains data (eg. temperature measurements),
 - Streams - continuous stream of data (eg. video feed).
 
-All data have a `type` property (eg. `measurement:temperature`). This custom string separates communications so they are not mixed up. When a listener connects, they will declare which types of data they wish to listen for. Gateway will then check whether they are authorized to access all of them (see [authorization](#)).
+All data have a `type` property (eg. `measurement:temperature`). This is the custom string that separates communications so they are not mixed up. When a listener connects, they will declare which types of data in which categories they wish to listen for. Gateway will then check whether the listener is authorized to access them (see [authorization](#)).
 
 ## Further reading
 - Learn to [deploy and configure](https://github.com/marius321967/gateway/wiki/Deployment-&-Configuration),
