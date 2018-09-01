@@ -3,7 +3,8 @@ Service which provides a central gateway for applications (microservices) to pus
 For example, you deploy an application to your RaspberryPI which measures temperature. The application then sends the data to Gateway via an _event_ of type `measurement:weather`. Another application - a cloud service - listens for new events of this specific type and processes them once they are received. 
 
 ## Technical description
-The service makes use of both HTTP and WebSocket:
+The service makes use of both HTTP and WebSocket. Both protocols are supported on a single Express instance.
+
 - HTTP server
   - listens for event input
   - listens for stream input
