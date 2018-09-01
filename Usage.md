@@ -31,11 +31,17 @@ Connect via WebSocket to the broadcast server. Then send the initialization mess
   "events": [
     "<type of event to listen to>",
     "<another type of event to listen to>"
+  ],
+  "stream": [
+     "<stream type>",
+     "<another stream type>"
   ]
 }
 ```
 
-`events` contains types you want to listen to. The server will respond:
+`events` and `streams` contain the types of data you want to listen for. The authentication credentials you provide must be authorized to perform read operations on all of these types. 
+
+The server will respond:
 ```json
 {
   "type": "init",
@@ -48,16 +54,19 @@ Possible error codes:
 - `INVALID_TYPES_MISSING` - did not provide data types to listen for
 - `UNAUTHENTICATED` if no credentials given or token is invalid
 - `AUTH_UNRECOGNIZED_SCHEME`
-- `DATA_TYPE_UNAUTHORIZED:<category>:<type>` - a certain _type_ of data in a _category_ is not allowed for this token
+- `DATA_TYPE_UNAUTHORIZED:<category>:<type>` - the authentication credentials your provided are valid, but listening for the specific _type_ of data in a _category_ is not allowed for these credentials
 
-Now when an event is fired, you will receive a message:
+Now just keep the connection open. When an event is pushed to Gateway by a producing client, you will receive a message:
 ```
 {
   "type": "event",
   "event": "<type of event>",
-  "data": ...
+  "data": ...,
+  "meta": ...
 }
 ```
+
+`meta` property is, once again, optional and its structure depends on the type of data.
 
 ### Notes
 _Do not forget to document what types of data your projects produce and consume and how each type of data is structured, as Gateway does not provide a way to formally describe this._
