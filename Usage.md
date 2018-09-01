@@ -17,14 +17,12 @@ Server should respond with:
 ```
 
 Possible error codes:
-- `INVALID_SYNTAX` - invalid JSON syntax in the message,
-- `INVALID_TYPES_MISSING` - did not provide data types to listen for,
-- `UNAUTHENTICATED` if no credentials given or token is invalid,
-- `AUTH_UNRECOGNIZED_SCHEME`
-- `DATA_TYPE_UNAUTHORIZED:<category>:<type>` - a certain _type_ of data in a _category_ is not allowed for this token.
+- `AUTH_UNRECOGNIZED_SCHEME`,
+- `UNAUTHENTICATED` if no credentials given or token is invalid
+- `DATA_TYPE_UNAUTHORIZED:events:<type>` - this token is not allowed to push an event of this type
 
 ### How to listen for events?
-Connect via WebSocket to the broadcast server. Then send initialization message:
+Connect via WebSocket to the broadcast server. Then send the initialization message in JSON format:
 ```json
 {
   "authentication": "<credentials>",
@@ -44,10 +42,11 @@ Connect via WebSocket to the broadcast server. Then send initialization message:
 ```
 
 Possible error codes:
-- `INVALID_SYNTAX`
-- `INVALID_EVENTS_MISSING`
+- `INVALID_SYNTAX` - invalid JSON syntax in the message
+- `INVALID_TYPES_MISSING` - did not provide data types to listen for
+- `UNAUTHENTICATED` if no credentials given or token is invalid
 - `AUTH_UNRECOGNIZED_SCHEME`
-- `UNAUTHENTICATED`
+- `DATA_TYPE_UNAUTHORIZED:<category>:<type>` - a certain _type_ of data in a _category_ is not allowed for this token
 
 Now when an event is fired, you will receive a message:
 ```
