@@ -21,7 +21,7 @@ There are two data categories:
 All data have a `type` property (eg. `measurement:temperature`). This is the custom string that separates communications so they are not mixed up. When a listener connects, they will declare which types of data in which categories they wish to listen for. Gateway will then check whether the listener is authorized to access them (see [authorization](#)).
 
 ## Further reading
-- Learn to [deploy and configure](https://github.com/marius321967/gateway/wiki/Deployment-&-Configuration),
-- How [authentication](https://github.com/marius321967/gateway/wiki/Authentication) works,
-- How [authorization](https://github.com/marius321967/gateway/wiki/Authorization) works,
-- [How to use](https://github.com/marius321967/gateway/wiki/Usage).
+- [How to use (API)](https://github.com/marius321967/gateway/wiki/Usage)
+- [Deploy and configure](https://github.com/marius321967/gateway/wiki/Deployment-&-Configuration)
+- How [authentication](https://github.com/marius321967/gateway/wiki/Authentication) works
+- How [authorization](https://github.com/marius321967/gateway/wiki/Authorization) works
