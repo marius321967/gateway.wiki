@@ -9,7 +9,7 @@ Send HTTP `POST /event` to the listen server with body:
 }
 ```
 
-Include relevant data that you want the listener to receive. Include _Authorization_ header with credentials (see below).
+In `data` include details relevant to the event. Listeners must know how to process this data. Include _Authorization_ header with credentials (see below).
 
 Server should respond with:
 ```json 
@@ -17,9 +17,11 @@ Server should respond with:
 ```
 
 Possible error codes:
-- `INVALID_BODY` (400)
-- `UNAUTHENTICATED` (403)
-- `AUTH_UNRECOGNIZED_SCHEME` (403)
+- `INVALID_SYNTAX` - invalid JSON syntax in the message,
+- `INVALID_TYPES_MISSING` - did not provide data types to listen for,
+- `UNAUTHENTICATED` if no credentials given or token is invalid,
+- `AUTH_UNRECOGNIZED_SCHEME`
+- `DATA_TYPE_UNAUTHORIZED:<category>:<type>` - a certain _type_ of data in a _category_ is not allowed for this token.
 
 ### How to listen for events?
 Connect via WebSocket to the broadcast server. Then send initialization message:
