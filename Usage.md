@@ -4,12 +4,13 @@ First, [deploy and configure](https://github.com/marius321967/gateway/wiki/Deplo
 Send HTTP `POST /event` to the listen server with body:
 ```
 {
-    "event": "<type of event>",
-    "data": ...
+  "event": "<type of event>",
+  "data": ...,
+  "meta": ...
 }
 ```
 
-In `data` include details relevant to the event. Listeners must know how to process this data. Include _Authorization_ header with credentials (see below).
+In `data` include details relevant to the event. `meta` property may also include metadata related with the type of event, but it is optional. Listeners must know how to process this data and metadata. Include _Authorization_ header with credentials (see below).
 
 Server should respond with:
 ```json 
