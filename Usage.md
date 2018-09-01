@@ -18,9 +18,10 @@ Server should respond with:
 ```
 
 Possible error codes:
-- `AUTH_UNRECOGNIZED_SCHEME`,
+- `AUTH_UNRECOGNIZED_SCHEME`
 - `UNAUTHENTICATED` if no credentials given or token is invalid
 - `DATA_TYPE_UNAUTHORIZED:events:<type>` - this token is not allowed to push an event of this type
+- `INVALID_BODY`
 
 ### How to listen for events?
 Connect via WebSocket to the broadcast server. Then send the initialization message in JSON format:
