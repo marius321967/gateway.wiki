@@ -14,7 +14,7 @@ Client uses static tokens that don't change. Tokens are stored with the Gateway 
                 "humidity": { "read": true }
             },
             "streams": {  
-                "security_feed": {"read": true, "write": true}
+                "video_feed": {"read": true, "write": true}
             }
         }
     }
