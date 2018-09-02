@@ -92,9 +92,8 @@ When an event is pushed to Gateway by a producing client, you will receive a mes
 When a stream is pushed, you will receive this message:
 ```json
 {
-  "type": "data",
-  "category": "streams",
-  "data_type": "video_feed",
+  "type": "stream",
+  "stream": "video_feed",
   "url": "/streams/bb2b1790-8871-416b-b6d6-36b7f5f6fa81"
 }
 ```
