@@ -28,14 +28,16 @@ Connect via WebSocket to the broadcast server. Then send the initialization mess
 ```json
 {
   "authentication": "<credentials>",
-  "events": [
-    "<type of event to listen to>",
-    "<another type of event to listen to>"
-  ],
-  "stream": [
-     "<stream type>",
-     "<another stream type>"
-  ]
+  "types": {
+    "events": [
+      "<type of event to listen to>",
+      "<another type of event to listen to>"
+    ],
+    "stream": [
+      "<stream type>",
+      "<another stream type>"
+    ]
+  }
 }
 ```
 
