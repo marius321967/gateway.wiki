@@ -68,6 +68,8 @@ The server will respond:
 }
 ```
 
+In your message handling callbacks, be sure to check that the message `type` is _init_.
+
 Possible error codes:
 - `INVALID_SYNTAX` - invalid JSON syntax in the message
 - `INVALID_TYPES_MISSING` - did not provide data types to listen for
