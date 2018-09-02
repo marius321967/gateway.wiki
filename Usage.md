@@ -30,7 +30,7 @@ If you wish to include some details about the stream, you may optionally include
 
 If the request fails, the server will immediately respond:
 ```json
-{ "code": "<error code>" }
+{ "code": "..." }
 ```
 
 Possible error codes:
