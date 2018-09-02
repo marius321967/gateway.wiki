@@ -10,7 +10,7 @@ Send HTTP `POST /event` to the listen server with body:
 }
 ```
 
-In `data` include details relevant to the event. `meta` property may also include metadata related with the type of event, but it is optional. Listeners must know how to process this data and metadata. Include _Authorization_ header with credentials (see below).
+In `data` include details relevant to the event. `meta` property may also include metadata related with the type of event, but it is optional. Listeners must know how to process this data and metadata. Include _Authorization_ header with credentials (see [Authentication](https://github.com/marius321967/gateway/wiki/Authentication)).
 
 Server should respond with:
 ```json 
@@ -24,9 +24,21 @@ Possible error codes:
 - `INVALID_BODY`
 
 ### How to push streams?
-Send a [chunked transfter](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Transfer-Encoding) stream to Gateway at path: `POST /streams`. Include a `type` property in the query like so: `/streams?type=<data type>`. 
+Send a [chunked transfter](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Transfer-Encoding) stream to Gateway at: `POST /streams`. Include a `type` property in the query like so: `/streams?type=<data type>`. Include _Authorization_ header with credentials (see [Authentication](https://github.com/marius321967/gateway/wiki/Authentication)).
 
-If you wish to pass some details about the stream, you may optionally include a `meta` property in the query. It must be a Base64-encoded JSON string. Its format does not matter to Gateway, only your stream listeners will process it. Example: `/streams?type=video_feed&meta=eyJjYW1lcmFfbmFtZSI6ICJnYXJkZW5fMSJ9`.
+If you wish to include some details about the stream, you may optionally include a `meta` property in the query. It must be a Base64-encoded JSON string. Its format does not matter to Gateway, only your stream listeners will process it. Example: `/streams?type=video_feed&meta=eyJjYW1lcmFfbmFtZSI6ICJnYXJkZW5fMSJ9`.
+
+If the request fails, the server will immediately respond:
+```json
+{ "code": "<error code>" }
+```
+
+Possible error codes:
+- `UNAUTHENTICATED` if no credentials given or token is invalid
+- `AUTH_UNRECOGNIZED_SCHEME`
+- `DATA_TYPE_UNAUTHORIZED:streams:<type>` - this token is not allowed to push a stream of this type
+
+When the request is successful, the server's response upon closing the connection is not guaranteed.
 
 ### How to listen for data (events and streams)?
 Connect via WebSocket to the broadcast server. Then send the initialization message in JSON format:
