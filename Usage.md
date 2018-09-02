@@ -24,7 +24,7 @@ Possible error codes:
 - `INVALID_BODY`
 
 ### How to push streams?
-Send a [chunked transfer](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Transfer-Encoding) stream to Gateway at: `POST /streams`. Include a `type` property in the query like so: `/streams?type=<data type>`. Include _Authorization_ header with credentials (see [Authentication](https://github.com/marius321967/gateway/wiki/Authentication)).
+Send a [chunked transfer](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Transfer-Encoding) request with your stream data to Gateway at: `POST /streams`. Include a `type` property in the query like so: `/streams?type=<data type>`. Include _Authorization_ header with credentials (see [Authentication](https://github.com/marius321967/gateway/wiki/Authentication)).
 
 If you wish to include some details about the stream, you may optionally include a `meta` property in the query. It must be a Base64-encoded JSON string. Its format does not matter to Gateway, only your stream listeners will process it. Example: `/streams?type=video_feed&meta=eyJjYW1lcmFfbmFtZSI6ICJnYXJkZW5fMSJ9`.
 
