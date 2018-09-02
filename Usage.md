@@ -1,6 +1,6 @@
 First, [deploy and configure](https://github.com/marius321967/gateway/wiki/Deployment-&-Configuration) the service.
 
-### How to fire events?
+### How to push events?
 Send HTTP `POST /event` to the listen server with body:
 ```
 {
@@ -23,7 +23,12 @@ Possible error codes:
 - `DATA_TYPE_UNAUTHORIZED:events:<type>` - this token is not allowed to push an event of this type
 - `INVALID_BODY`
 
-### How to listen for events?
+### How to push streams?
+Send a [chunked transfter](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Transfer-Encoding) stream to Gateway at path: `POST /streams`. Include a `type` property in the query like so: `/streams?type=<data type>`. 
+
+If you wish to pass some details about the stream, you may optionally include a `meta` property in the query. It must be a Base64-encoded JSON string. Its format does not matter to Gateway, only your stream listeners will process it. Example: `/streams?type=video_feed&meta=eyJjYW1lcmFfbmFtZSI6ICJnYXJkZW5fMSJ9`.
+
+### How to listen for data (events and streams)?
 Connect via WebSocket to the broadcast server. Then send the initialization message in JSON format:
 ```json
 {
