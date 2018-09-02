@@ -75,8 +75,10 @@ Possible error codes:
 - `AUTH_UNRECOGNIZED_SCHEME`
 - `DATA_TYPE_UNAUTHORIZED:<category>:<type>` - the authentication credentials your provided are valid, but listening for the specific _type_ of data in a _category_ is not allowed for these credentials
 
-Now just keep the connection open. When an event is pushed to Gateway by a producing client, you will receive a message:
-```
+Now just keep the connection open. 
+
+When an event is pushed to Gateway by a producing client, you will receive a message:
+```json
 {
   "type": "event",
   "event": "<type of event>",
@@ -84,6 +86,18 @@ Now just keep the connection open. When an event is pushed to Gateway by a produ
   "meta": ...
 }
 ```
+
+When a stream is pushed, you will receive this message:
+```json
+{
+  "type": "data",
+  "category": "streams",
+  "data_type": "video_feed",
+  "url": "/streams/bb2b1790-8871-416b-b6d6-36b7f5f6fa81"
+}
+```
+
+When you complete initialization, any streams that were active before you initialized will also be sent to you.
 
 `meta` property is also the provided by the event producer. It is optional and its structure depends on the type of data.
 
