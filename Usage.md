@@ -99,7 +99,7 @@ When a stream is pushed, you will receive this message:
 
 When you complete initialization, any streams that were active before you initialized will also be sent to you.
 
-`meta` property is also the provided by the event producer. It is optional and its structure depends on the type of data.
+`meta` property is also the provided by the data producer. It is optional and its structure depends on the type of data.
 
 ### Notes
 _Do not forget to document what types of data your projects produce and consume and how each type of data is structured, as Gateway does not provide a way to formally describe this._
