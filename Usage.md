@@ -93,8 +93,10 @@ When a stream is pushed, you will receive this message:
 ```json
 {
   "type": "stream",
-  "stream": "video_feed",
-  "url": "/streams/bb2b1790-8871-416b-b6d6-36b7f5f6fa81"
+  "payload": {
+    "type": "video_feed",
+    "url": "/streams/a12df011-6b6e-4ab0-97ea-bbfd74c2e956"
+  }
 }
 ```
 
