@@ -100,7 +100,7 @@ When a stream is pushed, you will receive this message:
 }
 ```
 
-`URL`_ is an absolute path for accessing the stream on the same host. For security reasons, it is not a full HTTP URL._ When you complete initialization, any streams that were active before you initialized will also be sent to you.
+_`url` is an absolute path for accessing the stream on the same host. For security reasons, it is not a full HTTP URL._ When you complete initialization, any streams that were active before you initialized will also be sent to you.
 
 `meta` property is also provided by the data producer. It is optional and its structure depends on the type of data.
 
