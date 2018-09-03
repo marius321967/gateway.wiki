@@ -5,12 +5,11 @@ Send HTTP `POST /event` to the listen server with body:
 ```
 {
   "event": "<type of event>",
-  "data": ...,
-  "meta": ...
+  "data": ...
 }
 ```
 
-In `data` include details relevant to the event. `meta` property may also include metadata related with the type of event, but it is optional. Listeners must know how to process this data and metadata. Include _Authorization_ header with credentials (see [Authentication](https://github.com/marius321967/gateway/wiki/Authentication)).
+In `data` include details relevant to the event. Listeners must know how to process this data. Include _Authorization_ header with credentials (see [Authentication](https://github.com/marius321967/gateway/wiki/Authentication)).
 
 Server should respond with:
 ```json 
@@ -82,10 +81,11 @@ Now just keep the connection open.
 When an event is pushed to Gateway by a producing client, you will receive a message:
 ```
 {
-  "type": "event",
-  "event": "<type of event>",
-  "data": ...,
-  "meta": ...
+  "type":  "event",
+  "payload": {
+    "type": "<type of event>",
+    "data": ...
+  }
 }
 ```
 
@@ -94,13 +94,13 @@ When a stream is pushed, you will receive this message:
 {
   "type": "stream",
   "payload": {
-    "type": "video_feed",
+    "type": "<type of stream>",
     "url": "/streams/a12df011-6b6e-4ab0-97ea-bbfd74c2e956"
   }
 }
 ```
 
-When you complete initialization, any streams that were active before you initialized will also be sent to you.
+_URL in the payload is an absolute path for accessing the stream on the same host. For security reasons, it is not a full HTTP URL._ When you complete initialization, any streams that were active before you initialized will also be sent to you.
 
 `meta` property is also provided by the data producer. It is optional and its structure depends on the type of data.
 
