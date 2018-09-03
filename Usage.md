@@ -47,7 +47,7 @@ Connect via WebSocket to the broadcast server. Then send the initialization mess
   "types": {
     "events": [
       "<type of event to listen for>",
-      "<another type of event to listen for>"
+      "<another type of event>"
     ],
     "stream": [
       "<stream type>",
