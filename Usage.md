@@ -83,7 +83,7 @@ Now just keep the connection open.
 When an event is pushed to Gateway by a producing client, you will receive a message:
 ```
 {
-  "type":  "event",
+  "type": "event",
   "payload": {
     "type": "<type of event>",
     "data": ...
