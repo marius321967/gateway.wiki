@@ -63,7 +63,9 @@ The server will respond:
 ```json
 {
   "type": "init",
-  "code": "OK"
+  "payload": {
+    "code": "OK"
+  }
 }
 ```
 
@@ -100,9 +102,7 @@ When a stream is pushed, you will receive this message:
 }
 ```
 
-_`url` is an absolute path for accessing the stream on the same host. For security reasons, it is not a full HTTP URL._ When you complete initialization, any streams that were active before you initialized will also be sent to you.
-
-`meta` property is also provided by the data producer. It is optional and its structure depends on the type of data.
+_`url` is an absolute path for accessing the stream on the same host. For security reasons, it is not a full HTTP URL._ When you complete initialization, any streams that were active before you initialized will also be sent to you. `meta` property is also provided by the data producer. It is optional and its structure depends on the type of data.
 
 ### Notes
 _Do not forget to document what types of data your projects produce and consume and how each type of data is structured, as Gateway does not provide a way to formally describe this._
