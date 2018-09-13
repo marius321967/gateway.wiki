@@ -1,6 +1,6 @@
 ## Configuration
 ### Auth tokens
-Write tokens you want to accept in `/tokens/tokens` file. Make sure the file has only necessary permissions.
+Write the tokens you want your application to accept in the `/tokens/tokens` file. Make sure the file only has the necessary permissions.
 
 Tokens must be no less than 16 characters long, otherwise they will be ignored. 
 
