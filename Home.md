@@ -22,6 +22,6 @@ All data have a `type` property (eg. `measurement:temperature`). This is the cus
 
 ## Further reading
 - [How to use (API)](https://github.com/marius321967/gateway/wiki/Usage)
-- [Deploy and configure](https://github.com/marius321967/gateway/wiki/Deployment-&-Configuration)
+- [Deploy and configure the service](https://github.com/marius321967/gateway/wiki/Deployment-&-Configuration)
 - How [authentication](https://github.com/marius321967/gateway/wiki/Authentication) works
 - How [authorization](https://github.com/marius321967/gateway/wiki/Authorization) works
